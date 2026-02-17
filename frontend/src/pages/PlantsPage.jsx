@@ -170,8 +170,8 @@ export default function PlantsPage() {
               <td>{p.plantLocation}</td>
               <td>{p.description}</td>
               <td>
-                <button className="btn-edit" onClick={() => handleEdit(p)} title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button className="btn-delete" onClick={() => handleDelete(p.id)} title="Delete"><i class="fa-solid fa-calendar-xmark"></i></button>
+                <button className="btn-edit" onClick={() => handleEdit(p)} title="Edit">Edit</button>
+                <button className="btn-delete" onClick={() => handleDelete(p.id)} title="Delete">Delete</button>
        
          </td>
             </tr>
@@ -227,7 +227,7 @@ export default function PlantsPage() {
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
             >
-              Previous
+              ⏮️
             </button>
             
             <span className="pagination-info">
@@ -239,7 +239,7 @@ export default function PlantsPage() {
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === pagination.totalPages}
             >
-              Next
+              ⏭️
             </button>
           </div>
         )}

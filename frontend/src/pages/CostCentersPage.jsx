@@ -140,8 +140,8 @@ export default function CostCentersPage() {
               <td>{c.department?.depName}</td>
               <td>{c.description}</td>
               <td>
-                <button className="btn-edit" onClick={() => handleEdit(c)} title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button className="btn-delete" onClick={() => handleDelete(c.id)} title="Delete"><i class="fa-solid fa-delete-left"></i></button>
+                <button className="btn-edit" onClick={() => handleEdit(c)} title="Edit">Edit</button>
+                <button className="btn-delete" onClick={() => handleDelete(c.id)} title="Delete">Delete</button>
               </td>
             </tr>
           ))}
@@ -171,7 +171,7 @@ export default function CostCentersPage() {
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
             >
-              Previous
+              ⏮️
             </button>
             
             <span className="pagination-info">
@@ -183,7 +183,7 @@ export default function CostCentersPage() {
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === pagination.totalPages}
             >
-              Next
+              ⏭️
             </button>
           </div>
         )}

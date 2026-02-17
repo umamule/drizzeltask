@@ -142,8 +142,8 @@ export default function WorkCentersPage() {
               <td>{w.costCenter?.costCenterName}</td>
               <td>{w.workDescription}</td>
               <td>
-                <button className="btn-edit" onClick={() => handleEdit(w)} title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button className="btn-delete" onClick={() => handleDelete(w.id)} title="Delete"><i class="fa-solid fa-delete-left"></i></button>
+                <button className="btn-edit" onClick={() => handleEdit(w)} title="Edit">Edit</button>
+                <button className="btn-delete" onClick={() => handleDelete(w.id)} title="Delete">Delete</button>
               </td>
             </tr>
           ))}
@@ -173,7 +173,7 @@ export default function WorkCentersPage() {
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
             >
-              Previous
+              ⏮️
             </button>
             
             <span className="pagination-info">
@@ -185,7 +185,7 @@ export default function WorkCentersPage() {
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === pagination.totalPages}
             >
-              Next
+              ⏭️
             </button>
           </div>
         )}

@@ -165,8 +165,8 @@ export default function DepartmentsPage() {
               <td>{d.plant?.plantName}</td>
               <td>{d.depDescription}</td>
               <td>
-                <button className="btn-edit" onClick={() => handleEdit(d)} title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button className="btn-delete" onClick={() => handleDelete(d.id)} title="Delete"><i class="fa-solid fa-delete-left"></i></button>
+                <button className="btn-edit" onClick={() => handleEdit(d)} title="Edit">Edit</button>
+                <button className="btn-delete" onClick={() => handleDelete(d.id)} title="Delete">Delete</button>
               </td>
             </tr>
           ))}
@@ -181,7 +181,7 @@ export default function DepartmentsPage() {
             onClick={handleTablePrevious}
             disabled={tablePage === 1}
           >
-            ← Previous
+            ⏮️
           </button>
           
           <span className="table-nav-info">
@@ -193,7 +193,7 @@ export default function DepartmentsPage() {
             onClick={handleTableNext}
             disabled={tablePage * limit >= departments.length}
           >
-            Next →
+            ⏭️
           </button>
         </div>
       )}

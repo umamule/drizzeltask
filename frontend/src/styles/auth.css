@@ -91,6 +91,13 @@
   line-height: 0.5;
 }
 
+.auth-form .field-error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
 .auth-switch {
   text-align: center;
   margin-top: 20px;

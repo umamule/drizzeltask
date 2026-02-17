@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import axios from 'axios';
-import ErrorMessage from '../components/ErrorMessage';
 
 const SignupForm = ({ onSignup, onShowLogin }) => {
   const [formData, setFormData] = useState({
@@ -10,7 +9,7 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
     confirmPassword: ''
   });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -18,33 +17,40 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
       ...prev,
       [name]: value
     }));
+    // Clear field error when user starts typing
+    if (fieldErrors[name]) {
+      setFieldErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
   };
 
   const validateForm = () => {
-    const errors = [];
+    const errors = {};
     
     if (!formData.name.trim()) {
-      errors.push('Name is required');
+      errors.name = 'Name is required';
     } else if (formData.name.length < 2) {
-      errors.push('Name must be at least 2 characters');
+      errors.name = 'Name must be at least 2 characters';
     }
     
     if (!formData.email.trim()) {
-      errors.push('Email is required');
+      errors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.push('Email is invalid');
+      errors.email = 'Email is invalid';
     }
     
     if (!formData.password.trim()) {
-      errors.push('Password is required');
+      errors.password = 'Password is required';
     } else if (formData.password.length < 6) {
-      errors.push('Password must be at least 6 characters');
+      errors.password = 'Password must be at least 6 characters';
     }
     
     if (!formData.confirmPassword.trim()) {
-      errors.push('Please confirm your password');
+      errors.confirmPassword = 'Please confirm your password';
     } else if (formData.password !== formData.confirmPassword) {
-      errors.push('Passwords do not match');
+      errors.confirmPassword = 'Passwords do not match';
     }
     
     return errors;
@@ -52,11 +58,10 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     
     const validationErrors = validateForm();
-    if (validationErrors.length > 0) {
-      setError(validationErrors.join(', '));
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
       return;
     }
     
@@ -73,7 +78,8 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
       sessionStorage.setItem('user', JSON.stringify(response.data.user));
       onSignup(response.data.user);
     } catch (error) {
-      setError(error.response?.data?.message || 'Signup failed. Please try again.');
+      // Show server error as field error for email
+      setFieldErrors({ email: error.response?.data?.message || 'Signup failed. Please try again.' });
     } finally {
       setLoading(false);
     }
@@ -93,6 +99,11 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.name && (
+            <div className="field-error">
+              {fieldErrors.name}
+            </div>
+          )}
         </div>
         <div className="form-group">
           <label htmlFor="email">Email:</label>
@@ -104,6 +115,11 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.email && (
+            <div className="field-error">
+              {fieldErrors.email}
+            </div>
+          )}
         </div>
         <div className="form-group">
           <label htmlFor="password">Password:</label>
@@ -115,6 +131,11 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.password && (
+            <div className="field-error">
+              {fieldErrors.password}
+            </div>
+          )}
         </div>
         <div className="form-group">
           <label htmlFor="confirmPassword">Confirm Password:</label>
@@ -126,8 +147,12 @@ const SignupForm = ({ onSignup, onShowLogin }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.confirmPassword && (
+            <div className="field-error">
+              {fieldErrors.confirmPassword}
+            </div>
+          )}
         </div>
-        {error && <ErrorMessage message={error} onClose={() => setError('')} />}
         <button type="submit" disabled={loading}>
           {loading ? 'Signing up...' : 'Sign Up'}
         </button>

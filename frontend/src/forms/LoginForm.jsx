@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import axios from 'axios';
-import ErrorMessage from '../components/ErrorMessage';
 
 const LoginForm = ({ onLogin, onShowSignup }) => {
   const [formData, setFormData] = useState({
@@ -8,7 +7,7 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
     password: ''
   });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -16,21 +15,28 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
       ...prev,
       [name]: value
     }));
+    // Clear field error when user starts typing
+    if (fieldErrors[name]) {
+      setFieldErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
   };
 
   const validateForm = () => {
-    const errors = [];
+    const errors = {};
     
     if (!formData.email.trim()) {
-      errors.push('Email is required');
+      errors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.push('Email is invalid');
+      errors.email = 'Email is invalid';
     }
     
     if (!formData.password.trim()) {
-      errors.push('Password is required');
+      errors.password = 'Password is required';
     } else if (formData.password.length < 6) {
-      errors.push('Password must be at least 6 characters');
+      errors.password = 'Password must be at least 6 characters';
     }
     
     return errors;
@@ -38,11 +44,10 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     
     const validationErrors = validateForm();
-    if (validationErrors.length > 0) {
-      setError(validationErrors.join(', '));
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
       return;
     }
     
@@ -59,7 +64,8 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
         onLogin(response.data.user);
       }
     } catch (error) {
-      setError(error.response?.data?.message || 'Login failed. Please try again.');
+      // Show server error as field error for email
+      setFieldErrors({ email: error.response?.data?.message || 'Login failed. Please try again.' });
     } finally {
       setLoading(false);
     }
@@ -79,6 +85,11 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.email && (
+            <div className="field-error">
+              {fieldErrors.email}
+            </div>
+          )}
         </div>
         <div className="form-group">
           <label htmlFor="password">Password:</label>
@@ -90,8 +101,12 @@ const LoginForm = ({ onLogin, onShowSignup }) => {
             onChange={handleChange}
             required
           />
+          {fieldErrors.password && (
+            <div className="field-error">
+              {fieldErrors.password}
+            </div>
+          )}
         </div>
-        {error && <ErrorMessage message={error} onClose={() => setError('')} />}
         <button type="submit" disabled={loading}>
           {loading ? 'Logging in...' : 'Login'}
         </button>
