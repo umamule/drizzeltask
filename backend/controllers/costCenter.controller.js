@@ -51,7 +51,7 @@ export const createCostCenter = async (req, res) => {
     // Generic error
     res.status(400).json({ 
       success: false, 
-      message: 'Failed to create cost center. Please check your data and try again.' 
+      message: 'Cost center already exist' 
     });
   }
 };

@@ -13,12 +13,18 @@ const client = new pg.Client({
   database: process.env.DB_NAME,
 });
 
-try {
-  await client.connect();
-  console.log("DB connected successfully");
-} catch (error) {
-  console.error("DB connection failed:", error);
-}
+const connectDB = async () => {
+  try {
+    await client.connect();
+    console.log("DB connected successfully");
+  } catch (error) {
+    console.error("DB connection failed:", error);
+    process.exit(1);
+  }
+};
+
+// Connect to database
+connectDB();
 
 const db = drizzle(client, { schema });
 

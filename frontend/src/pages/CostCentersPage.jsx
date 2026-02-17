@@ -141,7 +141,7 @@ export default function CostCentersPage() {
               <td>{c.description}</td>
               <td>
                 <button className="btn-edit" onClick={() => handleEdit(c)} title="Edit">Edit</button>
-                <button className="btn-delete" onClick={() => handleDelete(c.id)} title="Delete">Delete</button>
+                <button className="btn-delete" onClick={() => handleDelete(c.id)} title="Delete">Edit</button>
               </td>
             </tr>
           ))}
@@ -157,7 +157,7 @@ export default function CostCentersPage() {
             value={limit} 
             onChange={(e) => handleLimitChange(parseInt(e.target.value))}
           >
-            <option value={5}>5</option>
+            <option value={6}>6</option>
             <option value={10}>10</option>
             <option value={15}>15</option>
             <option value={20}>20</option>

@@ -46,7 +46,8 @@ export const getPlantById = async (id) => {
 
 
 export const createPlant = async (data) => {
-  return db.insert(plant).values(data).returning();
+  const { id, ...insertData } = data;
+  return db.insert(plant).values(insertData).returning();
 };
 
 

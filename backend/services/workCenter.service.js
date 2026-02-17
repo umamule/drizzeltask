@@ -9,8 +9,19 @@ export const createWorkCenter = async (data) => {
     throw new Error("workName required");
   }
 
-  const result = await workCenterFactory.createWorkCenter(data);
-  return result[0];
+  try {
+    const result = await workCenterFactory.createWorkCenter(data);
+    return result[0];
+  } catch (error) {
+    // Handle unique constraint violation for work_code
+    if (error.code === '23505') {
+      if (error.constraint?.includes('work_code')) {
+        throw new Error("Work center code already exists");
+      }
+    }
+    // Re-throw the original error if it's not a specific case we handle
+    throw error;
+  }
 };
 
 export const getAllWorkCenters = async (search, page, limit) => {

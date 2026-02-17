@@ -54,7 +54,8 @@ export const getCostCenterById = async (id) => {
 
 
 export const createCostCenter = async (data) => {
-  return db.insert(costCenter).values(data).returning();
+  const { id, ...insertData } = data;
+  return db.insert(costCenter).values(insertData).returning();
 };
 
 

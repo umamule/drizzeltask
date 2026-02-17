@@ -54,7 +54,8 @@ export const getWorkCenterById = async (id) => {
   });
 };
 export const createWorkCenter = async (data) => {
-  return db.insert(workCenter).values(data).returning();
+  const { id, ...insertData } = data;
+  return db.insert(workCenter).values(insertData).returning();
 };
 
 

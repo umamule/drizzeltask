@@ -52,7 +52,8 @@ export const getDepartmentById = async (id) => {
 
 
 export const createDepartment = async (data) => {
-  return db.insert(department).values(data).returning();
+  const { id, ...insertData } = data;
+  return db.insert(department).values(insertData).returning();
 };
 
 
